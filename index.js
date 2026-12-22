@@ -55,7 +55,7 @@ app.put('/api/locais/:id', (req, res) => {
     const { nome, cidade } = req.body;
     const id = Number(req.params.id);
     const local = locais.find((item) => item.id === id);
-    if (!local) res.status(500).json({ erro: "erro interno" })
+    if (!local) return res.status(404).json({ erro: "erro interno" })
     local.nome = nome;
     local.cidade = cidade;
     res.status(200).json(local);
