@@ -44,5 +44,17 @@ app.delete('/api/locais/:id', (req, res) => {
     res.status(204).end();
 });
 
+// rota não existe
+app.use((req, res) => {
+    res.status(404).json({ erro: "rota não encontrada" });
+});
+
+// erro interno, para quem chamar next(erro)
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({ erro: "erro interno" });
+});
+
+
 // porta
 app.listen(3000, () => console.log('http://localhost:3000'));
