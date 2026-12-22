@@ -37,5 +37,12 @@ app.post('/api/locais', validarLocal, (req, res) => {
     res.status(201).json(local);
 });
 
+app.delete('/api/locais/:id', (req, res) => {
+    const posicao = locais.findIndex((item) => item.id === Number(req.params.id));
+    if (posicao === -1) return res.status(404).json({ erro: "local inexistente" });
+    locais.splice(posicao, 1);
+    res.status(204).end();
+});
+
 // porta
 app.listen(3000, () => console.log('http://localhost:3000'));
