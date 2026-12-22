@@ -8,6 +8,16 @@ app.use(express.json());
 const locais = []; // lista com todos os locais
 let proximoId = 1; // id atual
 
+// validação
+function validarLocal(req, res, next) {
+    const { nome, cidade } = req.body;
+    const erros = [];
+    if (!nome) erros.push("nome é obrigatorio");
+    if (!cidade) erros.push("cidade é obrigatoria");
+    if (erros.length > 0) return res.status(400).json({ erros });
+}
+
+
 // rotas
 app.get('/api/locais', (req, res) => {
     res.json(locais);
@@ -18,6 +28,13 @@ app.get('/api/locais/:id', (req, res) => {
     const local = locais.find((item) => item.id === id);
     if (!local) return res.status(404).json({ erro: "local inexistente" });
     res.json(local);
+});
+
+app.post('/api/locais', validarLocal, (req, res) => {
+    const { nome, cidade } = req.body;
+    const local = { id: proximoId++, nome, cidade };
+    locais.push(local);
+    res.status(201).json(local);
 });
 
 // porta
