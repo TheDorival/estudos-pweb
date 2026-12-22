@@ -1,5 +1,5 @@
 import express from "express";
-import { criarRotas } from "./routes/index.js";
+// import { criarRotas } from "./routes/index.js";
 
 // app
 const app = express();
@@ -7,8 +7,8 @@ const app = express();
 // json pelo express
 app.use(express.json());
 
-
-app.use('/', criarRotas());
+// router
+// app.use('/', criarRotas());
 
 // variaveis
 const locais = []; // lista com todos os locais
