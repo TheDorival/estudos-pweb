@@ -15,6 +15,7 @@ function validarLocal(req, res, next) {
     if (!nome) erros.push("nome é obrigatorio");
     if (!cidade) erros.push("cidade é obrigatoria");
     if (erros.length > 0) return res.status(400).json({ erros });
+    next();
 }
 
 
