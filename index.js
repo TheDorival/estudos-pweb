@@ -51,6 +51,15 @@ app.delete('/api/locais/:id', (req, res) => {
     res.status(204).end();
 });
 
+app.put('/api/locais/:id', validarLocal, (req, res) => {
+    const { nome, cidade } = req.body;
+    const id = Number(req.params.id);
+    const local = locais.find((item) => item.id === id);
+    local.nome = nome;
+    local.cidade = cidade;
+    res.status(200).end();
+});
+
 // rota não existe
 app.use((req, res) => {
     res.status(404).json({ erro: "rota não encontrada" });
